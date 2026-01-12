@@ -1,18 +1,17 @@
 package com.example.navigation3codelab.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.example.navigation3codelab.ui.scenes.ListDetailsScene
 import com.example.navigation3codelab.ui.scenes.rememberListDetailsSceneStrategy
+import com.example.navigation3codelab.ui.screens.settings.ChangeSettingsScreen
+import com.example.navigation3codelab.ui.screens.settings.SettingsScreen
 import com.example.navigation3codelab.ui.screens.todoDetails.TodoDetailsScreen
 import com.example.navigation3codelab.ui.screens.todoList.TodoListScreen
 
@@ -24,6 +23,7 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
         topLevelRoutes = TOP_LEVEL_DESTINATIONS.keys
     )
     val navigator = remember { Navigator(navigationState) }
+    val resultStore = rememberResultStore()
 
     Scaffold(
         modifier = modifier,
@@ -60,12 +60,21 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                     }
 
                     entry<Route.Settings> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(text = "Settings")
-                        }
+                        SettingsScreen(
+                            resultStore = resultStore,
+                            onChangeSettingsClicked = {
+                                navigator.navigate(Route.ChangeSettings)
+                            }
+                        )
+                    }
+
+                    entry<Route.ChangeSettings> {
+                        ChangeSettingsScreen(
+                            resultStore = resultStore,
+                            onClickSave = {
+                                navigator.goBack()
+                            }
+                        )
                     }
                 }
             ),
