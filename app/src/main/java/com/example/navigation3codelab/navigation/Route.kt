@@ -7,20 +7,14 @@ import kotlinx.serialization.Serializable
 sealed interface Route : NavKey {
 
     @Serializable
-    data object Auth : Route {
-        @Serializable
-        data object Login : Route
-
-        @Serializable
-        data object Register : Route
-    }
+    data object TodoList : Route
 
     @Serializable
-    data object Todo : Route {
-        @Serializable
-        data object TodoList : Route
+    data object TodoFavorites : Route
 
-        @Serializable
-        data class TodoDetails(val todo: String) : Route
-    }
+    @Serializable
+    data class TodoDetails(val todo: String) : Route
+
+    @Serializable
+    data object Settings : Route
 }
