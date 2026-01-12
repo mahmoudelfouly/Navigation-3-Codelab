@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.lifecycle.viewmodel.nav3)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.compose.adaptive)
+    implementation(libs.androidx.compose.adaptive.layout)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
